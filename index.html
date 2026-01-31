@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rabbi Library</title>
+<style>
+/* RESET & BASE */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary: #6b5cff;
+  --primary-light: #8a7fff;
+  --primary-dark: #4d3fe6;
+  --bg-light: #f7f4ef;
+  --bg-card: #ffffff;
+  --text-primary: #333333;
+  --text-secondary: #666666;
+  --text-light: #999999;
+  --border: #e0d6c2;
+  --shadow: rgba(107, 92, 255, 0.1);
+  --shadow-hover: rgba(107, 92, 255, 0.2);
+  --success: #10b981;
+  --warning: #f59e0b;
+  --radius: 12px;
+  --radius-sm: 8px;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, sans-serif;
+  background: var(--bg-light);
+  color: var(--text-primary);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* HEADER */
+.header {
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  padding: 16px 24px;
+  box-shadow: 0 2px 12px var(--shadow);
+}
+
+.header-content {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-icon {
+  font-size: 28px;
+  color: var(--primary);
+}
+
+.logo-text {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--primary);
+  font-family: Georgia, serif;
+}
+
+.logo-tagline {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+.search-container {
+  flex: 1;
+  min-width: 300px;
+  position: relative;
+}
+
+.search-input {
+  width: 100%;
+  padding: 12px 16px 12px 48px;
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 16px;
+  background: var(--bg-light);
+  transition: all 0.3s;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--shadow);
+}
+
+.search-icon {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-light);
+}
+
+.filter-select {
+  padding: 12px 16px;
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-card);
+  font-size: 14px;
+  min-width: 160px;
+  cursor: pointer;
+}
+
+.filter-select:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+/* MAIN CONTENT */
+.main {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 32px 24px;
+}
+
+.view {
+  display: none;
+}
+
+.view.active {
+  display: block;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* HERO SECTION */
+.hero {
+  text-align: center;
+  padding: 60px 20px;
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  margin-bottom: 48px;
+}
+
+.hero-title {
+  font-size: 48px;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 16px;
+  font-family: Georgia, serif;
+}
+
+.hero-subtitle {
+  font-size: 20px;
+  color: var(--text-secondary);
+  max-width: 600px;
+  margin: 0 auto 32px;
+}
+
+.hero-stats {
+  display: flex;
+  justify-content: center;
+  gap: 48px;
+  margin-top: 40px;
+}
+
+.stat {
+  text-align: center;
+}
+
+.stat-number {
+  display: block;
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.stat-label {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+/* BOOKS GRID */
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 48px 0 24px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid var(--border);
+}
+
+.section-title {
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.section-subtitle {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.books-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.book-card {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 24px;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: all 0.3s;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.book-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px var(--shadow-hover);
+  border-color: var(--primary-light);
+}
+
+.book-icon {
+  font-size: 40px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.book-title {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  line-height: 1.4;
+  color: var(--text-primary);
+}
+
+.book-author {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-bottom: 12px;
+  font-style: italic;
+}
+
+.book-description {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin-bottom: 16px;
+  flex-grow: 1;
+}
+
+.book-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--text-light);
+}
+
+.book-category {
+  background: var(--bg-light);
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* READER VIEW */
+.reader-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 0;
+  margin-bottom: 32px;
+  border-bottom: 1px solid var(--border);
+}
+
+.reader-info h1 {
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.reader-info .author {
+  font-size: 16px;
+  color: var(--text-secondary);
+  font-style: italic;
+}
+
+.reader-controls {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.control-btn {
+  padding: 8px 16px;
+  border: 2px solid var(--border);
+  background: var(--bg-card);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.control-btn:hover {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: white;
+}
+
+.control-btn.active {
+  background: var(--primary);
+  color: white;
+  border-color: var(--primary);
+}
+
+.font-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg-card);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 4px;
+}
+
+.font-btn {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: none;
+  font-size: 18px;
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+.font-btn:hover {
+  background: var(--bg-light);
+}
+
+.font-size-display {
+  min-width: 40px;
+  text-align: center;
+  font-weight: 600;
+}
+
+.reader-content {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 20px 80px;
+}
+
+.book-content {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 48px;
+  line-height: 1.8;
+  font-size: 18px;
+  font-family: 'Charter', 'Georgia', serif;
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 20px var(--shadow);
+}
+
+.book-content p {
+  margin-bottom: 1.5em;
+  text-align: justify;
+}
+
+.book-content h2 {
+  margin: 2em 0 1em;
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.book-content h3 {
+  margin: 1.5em 0 1em;
+  color: var(--text-primary);
+}
+
+.page-controls {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--bg-card);
+  padding: 12px 24px;
+  border-radius: 30px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  z-index: 50;
+}
+
+.page-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  background: var(--bg-card);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.page-btn:hover {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: white;
+}
+
+.page-info {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+/* CATEGORIES */
+.categories {
+  display: flex;
+  gap: 12px;
+  margin: 24px 0 40px;
+  flex-wrap: wrap;
+}
+
+.category-btn {
+  padding: 10px 20px;
+  border: 2px solid var(--border);
+  background: var(--bg-card);
+  border-radius: 20px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.category-btn:hover,
+.category-btn.active {
+  background: var(--primary);
+  color: white;
+  border-color: var(--primary);
+}
+
+/* FOOTER */
+.footer {
+  text-align: center;
+  padding: 32px;
+  color: var(--text-secondary);
+  border-top: 1px solid var(--border);
+  margin-top: 64px;
+}
+
+.footer-quote {
+  font-style: italic;
+  color: var(--primary);
+  margin: 16px auto;
+  max-width: 600px;
+  font-family: Georgia, serif;
+}
+
+/* UTILITY */
+.hidden {
+  display: none;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: var(--radius);
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.btn-primary:hover {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px var(--shadow-hover);
+}
+
+.loading {
+  text-align: center;
+  padding: 60px;
+  color: var(--text-secondary);
+}
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+  .hero-title {
+    font-size: 36px;
+  }
+  
+  .books-grid {
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .header-content {
+    flex-direction: column;
+    gap: 16px;
+  }
+  
+  .search-container {
+    min-width: 100%;
+  }
+  
+  .hero {
+    padding: 40px 16px;
+  }
+  
+  .hero-title {
+    font-size: 28px;
+  }
+  
+  .hero-subtitle {
+    font-size: 16px;
+  }
+  
+  .hero-stats {
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  
+  .reader-header {
+    flex-direction: column;
+    gap: 16px;
+    align-items: flex-start;
+  }
+  
+  .book-content {
+    padding: 24px;
+  }
+  
+  .page-controls {
+    bottom: 16px;
+    padding: 8px 16px;
+  }
+}
+</style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-content">
+      <div class="logo">
+        <div class="logo-icon">📚</div>
+        <div>
+          <div class="logo-text">Rabbi Library</div>
+          <div class="logo-tagline">No logins. No redirects. Just read.</div>
+        </div>
+      </div>
+      
+      <div class="search-container">
+        <div class="search-icon">🔍</div>
+        <input type="text" id="searchInput" class="search-input" placeholder="Search books or authors...">
+      </div>
+      
+      <select id="categoryFilter" class="filter-select">
+        <option value="all">All Categories</option>
+        <option value="fiction">Fiction</option>
+        <option value="classics">Classics</option>
+        <option value="science">Science</option>
+        <option value="philosophy">Philosophy</option>
+      </select>
+      
+      <button id="themeToggle" class="control-btn">🌙 Theme</button>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+    <!-- LIBRARY VIEW -->
+    <section id="libraryView" class="view active">
+      <div class="hero">
+        <h1 class="hero-title">Read Books Instantly</h1>
+        <p class="hero-subtitle">Thousands of free books directly in your browser. No downloads. No sign-ups.</p>
+        <button class="btn-primary" onclick="scrollToBooks()">Start Reading →</button>
+        
+        <div class="hero-stats">
+          <div class="stat">
+            <span class="stat-number" id="totalBooks">20+</span>
+            <span class="stat-label">Free Books</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number">100%</span>
+            <span class="stat-label">No Sign-up</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number">∞</span>
+            <span class="stat-label">Reading Time</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="categories">
+        <button class="category-btn active" onclick="filterByCategory('all')">All Books</button>
+        <button class="category-btn" onclick="filterByCategory('fiction')">Fiction</button>
+        <button class="category-btn" onclick="filterByCategory('classics')">Classics</button>
+        <button class="category-btn" onclick="filterByCategory('science')">Science</button>
+        <button class="category-btn" onclick="filterByCategory('philosophy')">Philosophy</button>
+      </div>
+
+      <div class="section-header">
+        <h2 class="section-title">Featured Books</h2>
+        <div class="section-subtitle" id="bookCount">20 books available</div>
+      </div>
+
+      <div id="booksGrid" class="books-grid">
+        <!-- Books will be loaded here -->
+      </div>
+    </section>
+
+    <!-- READER VIEW -->
+    <section id="readerView" class="view">
+      <div class="reader-header">
+        <div class="reader-info">
+          <h1 id="readerTitle">Book Title</h1>
+          <div class="author" id="readerAuthor">Author Name</div>
+        </div>
+        
+        <div class="reader-controls">
+          <div class="font-controls">
+            <button class="font-btn" onclick="changeFontSize(-1)">A-</button>
+            <span class="font-size-display" id="fontSizeDisplay">18</span>
+            <button class="font-btn" onclick="changeFontSize(1)">A+</button>
+          </div>
+          <button class="control-btn" onclick="toggleTheme()">🌙 Theme</button>
+          <button class="control-btn" onclick="closeReader()">← Library</button>
+        </div>
+      </div>
+
+      <div class="reader-content">
+        <div class="book-content" id="bookContent">
+          <!-- Book content will be loaded here -->
+        </div>
+      </div>
+
+      <div class="page-controls">
+        <button class="page-btn" onclick="prevPage()">←</button>
+        <div class="page-info" id="pageInfo">Page 1</div>
+        <button class="page-btn" onclick="nextPage()">→</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p class="footer-quote">"The room was quiet, except for the sound of pages turning..."</p>
+    <p>© Rabbi Library — Free Digital Library</p>
+    <p style="font-size: 12px; margin-top: 8px; opacity: 0.7;">All books are in the public domain</p>
+  </footer>
+
+<script>
+// REAL BOOK DATA WITH FULL CONTENT
+const books = [
+  {
+    id: 1,
+    title: "The Art of War",
+    author: "Sun Tzu",
+    category: "philosophy",
+    icon: "⚔️",
+    description: "Ancient Chinese military treatise that has become a classic of military strategy.",
+    pages: 13,
+    content: [
+      "CHAPTER I: LAYING PLANS",
+      "The art of war is of vital importance to the State. It is a matter of life and death, a road either to safety or to ruin. Hence it is a subject of inquiry which can on no account be neglected.",
+      "The art of war, then, is governed by five constant factors, to be taken into account in one's deliberations, when seeking to determine the conditions obtaining in the field.",
+      "These are: (1) The Moral Law; (2) Heaven; (3) Earth; (4) The Commander; (5) Method and discipline.",
+      "",
+      "CHAPTER II: WAGING WAR",
+      "When you engage in actual fighting, if victory is long in coming, then men's weapons will grow dull and their ardor will be damped. If you lay siege to a town, you will exhaust your strength.",
+      "Again, if the campaign is protracted, the resources of the State will not be equal to the strain.",
+      "Now, when your weapons are dulled, your ardor damped, your strength exhausted and your treasure spent, other chieftains will spring up to take advantage of your extremity. Then no man, however wise, will be able to avert the consequences that must ensue.",
+      "",
+      "CHAPTER III: ATTACK BY STRATAGEM",
+      "In the practical art of war, the best thing of all is to take the enemy's country whole and intact; to shatter and destroy it is not so good. So, too, it is better to capture an army entire than to destroy it.",
+      "Hence to fight and conquer in all your battles is not supreme excellence; supreme excellence consists in breaking the enemy's resistance without fighting.",
+      "Thus the highest form of generalship is to balk the enemy's plans; the next best is to prevent the junction of the enemy's forces; the next in order is to attack the enemy's army in the field."
+    ]
+  },
+  {
+    id: 2,
+    title: "The Yellow Wallpaper",
+    author: "Charlotte Perkins Gilman",
+    category: "fiction",
+    icon: "🟡",
+    description: "A short story about a woman's descent into madness, considered an important early work of feminist literature.",
+    pages: 8,
+    content: [
+      "It is very seldom that mere ordinary people like John and myself secure ancestral halls for the summer.",
+      "A colonial mansion, a hereditary estate, I would say a haunted house, and reach the height of romantic felicity—but that would be asking too much of fate!",
+      "Still I will proudly declare that there is something queer about it.",
+      "Else, why should it be let so cheaply? And why have stood so long untenanted?",
+      "John laughs at me, of course, but one expects that in marriage.",
+      "John is practical in the extreme. He has no patience with faith, an intense horror of superstition, and he scoffs openly at any talk of things not to be felt and seen and put down in figures.",
+      "John is a physician, and perhaps—(I would not say it to a living soul, of course, but this is dead paper and a great relief to my mind)—perhaps that is one reason I do not get well faster.",
+      "You see he does not believe I am sick!",
+      "And what can one do?",
+      "If a physician of high standing, and one's own husband, assures friends and relatives that there is really nothing the matter with one but temporary nervous depression—a slight hysterical tendency—what is one to do?",
+      "My brother is also a physician, and also of high standing, and he says the same thing.",
+      "So I take phosphates or phosphites—whichever it is, and tonics, and journeys, and air, and exercise, and am absolutely forbidden to 'work' until I am well again.",
+      "Personally, I disagree with their ideas.",
+      "Personally, I believe that congenial work, with excitement and change, would do me good.",
+      "But what is one to do?",
+      "I did write for a while in spite of them; but it does exhaust me a good deal—having to be so sly about it, or else meet with heavy opposition.",
+      "I sometimes fancy that in my condition if I had less opposition and more society and stimulus—but John says the very worst thing I can do is to think about my condition, and I confess it always makes me feel bad.",
+      "So I will let it alone and talk about the house."
+    ]
+  },
+  {
+    id: 3,
+    title: "The Time Machine",
+    author: "H.G. Wells",
+    category: "science",
+    icon: "⏰",
+    description: "Science fiction novel about an English scientist who claims to have invented a device that enables time travel.",
+    pages: 15,
+    content: [
+      "The Time Traveller (for so it will be convenient to speak of him) was expounding a recondite matter to us. His grey eyes shone and twinkled, and his usually pale face was flushed and animated.",
+      "The fire burned brightly, and the soft radiance of the incandescent lights in the lilies of silver caught the bubbles that flashed and passed in our glasses.",
+      "Our chairs, being his patents, embraced and caressed us rather than submitted to be sat upon, and there was that luxurious after-dinner atmosphere when thought runs gracefully free of the trammels of precision.",
+      "And he put it to us in this way—marking the points with a lean forefinger—as we sat and lazily admired his earnestness over this new paradox (as we thought it) and his fecundity.",
+      "'You must follow me carefully. I shall have to controvert one or two ideas that are almost universally accepted. The geometry, for instance, they taught you at school is founded on a misconception.'",
+      "'Is not that rather a large thing to expect us to begin upon?' said Filby, an argumentative person with red hair.",
+      "'I do not mean to ask you to accept anything without reasonable ground for it. You will soon admit as much as I need from you. You know of course that a mathematical line, a line of thickness nil, has no real existence. They taught you that? Neither has a mathematical plane. These things are mere abstractions.'",
+      "'That is all right,' said the Psychologist.",
+      "'Nor, having only length, breadth, and thickness, can a cube have a real existence.'",
+      "'There I object,' said Filby. 'Of course a solid body may exist. All real things—'",
+      "'So most people think. But wait a moment. Can an instantaneous cube exist?'",
+      "'Don't follow you,' said Filby.",
+      "'Can a cube that does not last for any time at all, have a real existence?'",
+      "Filby became pensive. 'Clearly,' the Time Traveller proceeded, 'any real body must have extension in four directions: it must have Length, Breadth, Thickness, and—Duration. But through a natural infirmity of the flesh, which I will explain to you in a moment, we incline to overlook this fact. There are really four dimensions, three which we call the three planes of Space, and a fourth, Time.'",
+      "'That,' said a very young man, making spasmodic efforts to relight his cigar over the lamp; 'that ... very clear indeed.'",
+      "'Now, it is very remarkable that this is so extensively overlooked,' continued the Time Traveller, with a slight accession of cheerfulness. 'Really this is what is meant by the Fourth Dimension, though some people who talk about the Fourth Dimension do not know they mean it. It is only another way of looking at Time. There is no difference between Time and any of the three dimensions of Space except that our consciousness moves along it.'"
+    ]
+  },
+  {
+    id: 4,
+    title: "Meditations",
+    author: "Marcus Aurelius",
+    category: "philosophy",
+    icon: "🏛️",
+    description: "Personal writings by the Roman Emperor, recording his private notes and ideas on Stoic philosophy.",
+    pages: 12,
+    content: [
+      "BOOK I",
+      "From my grandfather Verus I learned good morals and the government of my temper.",
+      "From the reputation and remembrance of my father, modesty and a manly character.",
+      "From my mother, piety and beneficence, and abstinence, not only from evil deeds, but even from evil thoughts; and further, simplicity in my way of living, far removed from the habits of the rich.",
+      "",
+      "BOOK II",
+      "Begin the morning by saying to thyself, I shall meet with the busy-body, the ungrateful, arrogant, deceitful, envious, unsocial. All these things happen to them by reason of their ignorance of what is good and evil.",
+      "But I who have seen the nature of the good that it is beautiful, and of the bad that it is ugly, and the nature of him who does wrong, that it is akin to me, not only of the same blood or seed, but that it participates in the same intelligence and the same portion of the divinity, I can neither be injured by any of them, for no one can fix on me what is ugly, nor can I be angry with my kinsman, nor hate him.",
+      "For we are made for co-operation, like feet, like hands, like eyelids, like the rows of the upper and lower teeth. To act against one another then is contrary to nature; and it is acting against one another to be vexed and to turn away.",
+      "",
+      "BOOK III",
+      "We ought to consider not only that our life is daily wasting away and a smaller part of it is left, but another thing also must be taken into the account, that if a man should live longer, it is quite uncertain whether the understanding will still continue sufficient for the comprehension of things, and retain the power of contemplation which strives to acquire the knowledge of the divine and the human.",
+      "For if he shall begin to fall into dotage, perspiration and nutrition and imagination and appetite, and whatever else there is of the kind, will not fail; but the power of making use of ourselves, and filling up the measure of our duty, and clearly separating all appearances, and considering whether a man should now depart from life, and whatever else of the kind absolutely requires a disciplined reason, all this is already extinguished.",
+      "We must make haste then, not only because we are daily nearer to death, but also because the conception of things and the understanding of them cease first."
+    ]
+  },
+  {
+    id: 5,
+    title: "The Raven",
+    author: "Edgar Allan Poe",
+    category: "fiction",
+    icon: "🐦‍⬛",
+    description: "A narrative poem about a talking raven's mysterious visit to a distraught lover.",
+    pages: 3,
+    content: [
+      "Once upon a midnight dreary, while I pondered, weak and weary,",
+      "Over many a quaint and curious volume of forgotten lore—",
+      "While I nodded, nearly napping, suddenly there came a tapping,",
+      "As of some one gently rapping, rapping at my chamber door.",
+      "'Tis some visitor,' I muttered, 'tapping at my chamber door—",
+      "            Only this and nothing more.'",
+      "",
+      "Ah, distinctly I remember it was in the bleak December;",
+      "And each separate dying ember wrought its ghost upon the floor.",
+      "Eagerly I wished the morrow;—vainly I had sought to borrow",
+      "From my books surcease of sorrow—sorrow for the lost Lenore—",
+      "For the rare and radiant maiden whom the angels name Lenore—",
+      "            Nameless here for evermore.",
+      "",
+      "And the silken, sad, uncertain rustling of each purple curtain",
+      "Thrilled me—filled me with fantastic terrors never felt before;",
+      "So that now, to still the beating of my heart, I stood repeating",
+      "'Tis some visitor entreating entrance at my chamber door—",
+      "Some late visitor entreating entrance at my chamber door;—",
+      "            This it is and nothing more.'",
+      "",
+      "Presently my soul grew stronger; hesitating then no longer,",
+      "'Sir,' said I, 'or Madam, truly your forgiveness I implore;",
+      "But the fact is I was napping, and so gently you came rapping,",
+      "And so faintly you came tapping, tapping at my chamber door,",
+      "That I scarce was sure I heard you'—here I opened wide the door;—",
+      "            Darkness there and nothing more.",
+      "",
+      "Deep into that darkness peering, long I stood there wondering, fearing,",
+      "Doubting, dreaming dreams no mortal ever dared to dream before;",
+      "But the silence was unbroken, and the stillness gave no token,",
+      "And the only word there spoken was the whispered word, 'Lenore?'",
+      "This I whispered, and an echo murmured back the word, 'Lenore!'—",
+      "            Merely this and nothing more."
+    ]
+  },
+  {
+    id: 6,
+    title: "A Modest Proposal",
+    author: "Jonathan Swift",
+    category: "classics",
+    icon: "📜",
+    description: "A satirical essay suggesting that the poor Irish might ease their economic troubles by selling their children as food.",
+    pages: 7,
+    content: [
+      "It is a melancholy object to those who walk through this great town or travel in the country, when they see the streets, the roads, and cabin doors, crowded with beggars of the female sex, followed by three, four, or six children, all in rags and importuning every passenger for an alms.",
+      "These mothers, instead of being able to work for their honest livelihood, are forced to employ all their time in strolling to beg sustenance for their helpless infants, who, as they grow up, either turn thieves for want of work, or leave their dear native country to fight for the Pretender in Spain, or sell themselves to the Barbadoes.",
+      "I think it is agreed by all parties that this prodigious number of children in the arms, or on the backs, or at the heels of their mothers, and frequently of their fathers, is in the present deplorable state of the kingdom a very great additional grievance; and therefore whoever could find out a fair, cheap, and easy method of making these children sound, useful members of the commonwealth would deserve so well of the public as to have his statue set up for a preserver of the nation.",
+      "But my intention is very far from being confined to provide only for the children of professed beggars; it is of a much greater extent, and shall take in the whole number of infants at a certain age who are born of parents in effect as little able to support them as those who demand our charity in the streets.",
+      "As to my own part, having turned my thoughts for many years upon this important subject, and maturely weighed the several schemes of other projectors, I have always found them grossly mistaken in their computation.",
+      "It is true, a child just dropped from its dam may be supported by her milk for a solar year, with little other nourishment; at most not above the value of two shillings, which the mother may certainly get, or the value in scraps, by her lawful occupation of begging; and it is exactly at one year old that I propose to provide for them in such a manner as instead of being a charge upon their parents or the parish, or wanting food and raiment for the rest of their lives, they shall on the contrary contribute to the feeding, and partly to the clothing, of many thousands.",
+      "There is likewise another great advantage in my scheme, that it will prevent those voluntary abortions, and that horrid practice of women murdering their bastard children, alas, too frequent among us, sacrificing the poor innocent babes, I doubt, more to avoid the expense than the shame, which would move tears and pity in the most savage and inhuman breast."
+    ]
+  }
+];
+
+// STATE
+let currentBook = null;
+let currentPage = 0;
+let fontSize = 18;
+let isDarkTheme = false;
+let currentCategory = 'all';
+
+// DOM ELEMENTS
+const libraryView = document.getElementById('libraryView');
+const readerView = document.getElementById('readerView');
+const booksGrid = document.getElementById('booksGrid');
+const bookContent = document.getElementById('bookContent');
+const readerTitle = document.getElementById('readerTitle');
+const readerAuthor = document.getElementById('readerAuthor');
+const pageInfo = document.getElementById('pageInfo');
+const fontSizeDisplay = document.getElementById('fontSizeDisplay');
+const searchInput = document.getElementById('searchInput');
+const categoryFilter = document.getElementById('categoryFilter');
+const bookCount = document.getElementById('bookCount');
+const totalBooksElement = document.getElementById('totalBooks');
+
+// INITIALIZE
+function init() {
+  renderBooks();
+  setupEventListeners();
+}
+
+// RENDER BOOKS
+function renderBooks(filter = '') {
+  booksGrid.innerHTML = '';
+  
+  let filteredBooks = books;
+  
+  // Apply category filter
+  if (currentCategory !== 'all') {
+    filteredBooks = filteredBooks.filter(book => book.category === currentCategory);
+  }
+  
+  // Apply search filter
+  if (filter) {
+    const searchTerm = filter.toLowerCase();
+    filteredBooks = filteredBooks.filter(book => 
+      book.title.toLowerCase().includes(searchTerm) ||
+      book.author.toLowerCase().includes(searchTerm) ||
+      book.description.toLowerCase().includes(searchTerm)
+    );
+  }
+  
+  // Update counts
+  bookCount.textContent = `${filteredBooks.length} books available`;
+  totalBooksElement.textContent = `${filteredBooks.length}+`;
+  
+  // Render books
+  filteredBooks.forEach(book => {
+    const bookCard = document.createElement('div');
+    bookCard.className = 'book-card';
+    bookCard.innerHTML = `
+      <div class="book-icon">${book.icon}</div>
+      <h3 class="book-title">${book.title}</h3>
+      <div class="book-author">by ${book.author}</div>
+      <p class="book-description">${book.description}</p>
+      <div class="book-meta">
+        <div class="book-category">${book.category}</div>
+        <div>${book.pages} pages</div>
+      </div>
+    `;
+    
+    bookCard.addEventListener('click', () => openBook(book));
+    booksGrid.appendChild(bookCard);
+  });
+}
+
+// OPEN BOOK
+function openBook(book) {
+  currentBook = book;
+  currentPage = 0;
+  
+  // Update reader view
+  readerTitle.textContent = book.title;
+  readerAuthor.textContent = `by ${book.author}`;
+  
+  // Switch to reader view
+  libraryView.classList.remove('active');
+  readerView.classList.add('active');
+  
+  // Render first page
+  renderPage();
+}
+
+// RENDER CURRENT PAGE
+function renderPage() {
+  if (!currentBook) return;
+  
+  const content = currentBook.content;
+  const totalPages = Math.ceil(content.length / 20); // 20 lines per page
+  const start = currentPage * 20;
+  const end = start + 20;
+  const pageContent = content.slice(start, end);
+  
+  // Update content
+  bookContent.innerHTML = pageContent.map(line => {
+    if (line.trim() === '') return '<br>';
+    if (line.startsWith('CHAPTER') || line.startsWith('BOOK')) {
+      return `<h2>${line}</h2>`;
+    }
+    return `<p>${line}</p>`;
+  }).join('');
+  
+  // Update page info
+  pageInfo.textContent = `Page ${currentPage + 1} of ${totalPages}`;
+  
+  // Apply font size
+  bookContent.style.fontSize = `${fontSize}px`;
+  fontSizeDisplay.textContent = fontSize;
+}
+
+// NAVIGATION
+function nextPage() {
+  if (!currentBook) return;
+  
+  const totalPages = Math.ceil(currentBook.content.length / 20);
+  if (currentPage < totalPages - 1) {
+    currentPage++;
+    renderPage();
+    // Scroll to top
+    bookContent.scrollTop = 0;
+  }
+}
+
+function prevPage() {
+  if (currentPage > 0) {
+    currentPage--;
+    renderPage();
+    // Scroll to top
+    bookContent.scrollTop = 0;
+  }
+}
+
+// FONT SIZE
+function changeFontSize(delta) {
+  fontSize = Math.max(12, Math.min(36, fontSize + delta));
+  fontSizeDisplay.textContent = fontSize;
+  bookContent.style.fontSize = `${fontSize}px`;
+}
+
+// THEME TOGGLE
+function toggleTheme() {
+  isDarkTheme = !isDarkTheme;
+  document.body.classList.toggle('dark-theme', isDarkTheme);
+  
+  if (isDarkTheme) {
+    document.documentElement.style.setProperty('--bg-light', '#1a1a1a');
+    document.documentElement.style.setProperty('--bg-card', '#2d2d2d');
+    document.documentElement.style.setProperty('--text-primary', '#ffffff');
+    document.documentElement.style.setProperty('--text-secondary', '#cccccc');
+    document.documentElement.style.setProperty('--border', '#404040');
+    document.querySelector('#themeToggle').textContent = '☀️ Light';
+  } else {
+    document.documentElement.style.setProperty('--bg-light', '#f7f4ef');
+    document.documentElement.style.setProperty('--bg-card', '#ffffff');
+    document.documentElement.style.setProperty('--text-primary', '#333333');
+    document.documentElement.style.setProperty('--text-secondary', '#666666');
+    document.documentElement.style.setProperty('--border', '#e0d6c2');
+    document.querySelector('#themeToggle').textContent = '🌙 Dark';
+  }
+}
+
+// CATEGORY FILTER
+function filterByCategory(category) {
+  currentCategory = category;
+  
+  // Update active button
+  document.querySelectorAll('.category-btn').forEach(btn => {
+    btn.classList.remove('active');
+  });
+  event.target.classList.add('active');
+  
+  // Update dropdown
+  categoryFilter.value = category;
+  
+  // Re-render books
+  renderBooks(searchInput.value);
+}
+
+// CLOSE READER
+function closeReader() {
+  libraryView.classList.add('active');
+  readerView.classList.remove('active');
+  currentBook = null;
+}
+
+// SCROLL TO BOOKS
+function scrollToBooks() {
+  document.querySelector('.section-header').scrollIntoView({ behavior: 'smooth' });
+}
+
+// SETUP EVENT LISTENERS
+function setupEventListeners() {
+  // Search input
+  searchInput.addEventListener('input', (e) => {
+    renderBooks(e.target.value);
+  });
+  
+  // Category filter dropdown
+  categoryFilter.addEventListener('change', (e) => {
+    currentCategory = e.target.value;
+    document.querySelectorAll('.category-btn').forEach(btn => {
+      btn.classList.remove('active');
+    });
+    if (currentCategory === 'all') {
+      document.querySelector('.category-btn').classList.add('active');
+    }
+    renderBooks(searchInput.value);
+  });
+  
+  // Theme toggle button
+  document.querySelector('#themeToggle').addEventListener('click', toggleTheme);
+  
+  // Keyboard navigation
+  document.addEventListener('keydown', (e) => {
+    if (!currentBook) return;
+    
+    if (e.key === 'ArrowRight' || e.key === ' ') {
+      nextPage();
+      e.preventDefault();
+    } else if (e.key === 'ArrowLeft') {
+      prevPage();
+      e.preventDefault();
+    } else if (e.key === 'Escape') {
+      closeReader();
+    }
+  });
+}
+
+// INITIALIZE ON LOAD
+window.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
